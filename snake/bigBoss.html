@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game Launcher</title>
+    <style>
+        /* Dark theme to make the games pop */
+        body {
+            background-color: #1a1a1a;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .menu {
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 10px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        iframe {
+            width: 500px;
+            height: 500px;
+            border: 5px solid #333;
+            border-radius: 10px;
+            background-color: black;
+            overflow: hidden; /* Prevents scrollbars */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Snake Master Launcher</h1>
+
+    <div class="menu">
+        <!-- These buttons swap the content of the iframe -->
+        <button onclick="loadGame('snake.html')">Play Original Snake</button>
+        <button onclick="loadGame('snake2.html')">Play Snake 2.0</button>
+    </div>
+
+    <!-- The game viewport -->
+    <iframe id="game-frame" src="snake.html"></iframe>
+
+    <script>
+        function loadGame(fileName) {
+            const frame = document.getElementById('game-frame');
+            frame.src = fileName;
+            
+            // This ensures the game gets focus immediately so you can use arrow keys
+            frame.onload = function() {
+                frame.contentWindow.focus();
+            };
+        }
+    </script>
+
+</body>
+</html>
